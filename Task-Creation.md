@@ -11,5 +11,11 @@ Once you have run this command, you can run the command
 
 Replace [task-id] by the id of the task that you have created previously.
 
-Now you should get a list of field and their current value. You can see in <span style="color:red">red</span> fields that are missing, in <span style="color:green">green</span> fields that are set and in <span style="color:yellow">yellow</span> fields that are optional.
+Now you should get a list of field and their current value. You can see in red fields that are missing, in green fields that are set and in yellow fields that are optional.
 
+Here are all the possible fields:
+field | meaning
+----- | -------
+`Display name` | The display name of the task. It will be the display name inside of the scoreboard and also inside of the sign
+`Description` | The description of the task. Use this to write how to solve the task. It can be displayed inside of the task with the `description location` field
+`type` | The type of the task. There are 3 types possible: <br/> *SHORT* Use this when your task is fast to finish <br/> *LONG* Use this is you think that your task take a long time to finish <br/> *COMMON* Use this if you want every crewmate of the game to do this task
