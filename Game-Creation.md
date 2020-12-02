@@ -33,3 +33,48 @@ To set everything you must run the commands (in the order that you want):
 
 To edit the display name of the game. Support minecraft colors with the character '&'. Here is the list of minecraft color codes:
 ![Minecraft color codes](https://i.imgur.com/lM6fCSW.png)
+
+> /ic edit [game-id] lobbylocation
+
+Will set the location of the lobby of the game to your current location.
+
+> /ic edit spawnlocation
+
+Will set the location of the game spawn to your current location.
+
+> /ic edit buzzerlocation
+
+Will set the buzzer location to your current location
+
+> /ic edit [game-id] setbuzzerblock
+
+After executing this command, you can right click on the block that you want to be the "buzzer" of the game. When in game players can right click on this block to start an emergency meeting, or during emergency meeting, they can vote by clicking on this block.
+
+> /ic edit [game-id] addtask [task-id]
+
+Replace [task-id] by the id of a task. After running this command, right click on the sign that you want to add the task. You can add multiple times the same task to the game. For more information read documentation about tasks.
+
+> /ic edit [game-id] addsabotage [sabotage-id]
+
+Replace [sabotage-id] by the id of the sabotage that you created before. After running this command, right click on a sign. When the sabotage occurs, players will have to go to the sign that you clicked to solve the sabotage. Once you clicked on the sign, it also add the sabotage inside of the sabotage menu of impostors. For the actual version of the plugin, it is recommended to have only 1 time a sabotage per game. For more information about sabotages, read documentation about sabotages.
+
+Once you have setup everything with the above commands, you can run again the command:
+> /ic info [game-id]
+
+Everything should have changed and you can run the following commands in order to check your locations:
+
+> /ic info [game-id] lobbylocation
+
+To teleport to the lobby location of the game.
+
+> /ic info [game-id] spawnlocation
+
+To teleport to the spawn location of the game.
+
+> /ic info [game-id] buzzerloction
+
+To teleport to the buzzer location of the game.
+
+> /ic info [game-id] buzzerblocklocation
+
+To teleport to the location of the buzzer.
