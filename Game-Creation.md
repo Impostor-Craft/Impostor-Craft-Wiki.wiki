@@ -30,4 +30,5 @@ Running `/ic edit` without arguments display you the help message.
 To set everything you must run the commands (in the order that you want):
 
 > /ic edit [game-id] displayname
-To edit the display name of the color. Support minecraft colors with the character '&'. Click on <a href='https://i.imgur.com/lM6fCSW.png' target="_blank">this link</a> to get a list of available colors
+
+To edit the display name of the game. Support minecraft colors with the character '&'. Click on <a href='https://i.imgur.com/lM6fCSW.png' target="_blank">this link</a> to get a list of available colors
