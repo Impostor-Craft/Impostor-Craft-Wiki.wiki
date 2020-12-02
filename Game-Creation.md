@@ -1,7 +1,18 @@
 # Game creation
 
-You must run the command
+To create a game, you must run the command
 > /ic create [game-id]
 
-And replace game-id by the id of your game. It must be unique. The game-id is the id that user will use to join or host the game.
+And replace game-id by the id of your game. It must be unique. [game-id] is the id of the game that user will use to join or host the game.
 
+After that, run the command
+> /ic info [game-id]
+
+Replace [game-id] by the id of the game previously created. This will give you info about your current game and everything that you have to setup.
+
+This will contain the fields:
+Field | Meaning
+----- | -------
+display name | The display name of the game, it will be shown inside of the scoreboard while in game
+lobby location | The location of the lobby. It is the location that users will be teleported when they join/host the game until it starts
+spawn location | The location of the spawn of the game. It is the location that all the players are teleported at the start of the game (when the host run the command /icg start)
