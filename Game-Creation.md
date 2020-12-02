@@ -13,6 +13,6 @@ Replace [game-id] by the id of the game previously created. This will give you i
 This will contain the fields:
 Field | Meaning
 ----- | -------
-`display name`<img width=200/> | The display name of the game, it will be shown inside of the scoreboard while in game
+`display name`<img width=100/> | The display name of the game, it will be shown inside of the scoreboard while in game
 `lobby location` | The location of the lobby. It is the location that users will be teleported when they join/host the game until it starts
 `spawn location` | The location of the spawn of the game. It is the location that all the players are teleported at the start of the game (when the host run the command /icg start)
