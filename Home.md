@@ -18,4 +18,4 @@ If you need any help, feel free to join our discord: [https://discord.gg/Z23h2BZ
 5. Enjoy
 
 # Table of content
-
+[Game Creation](#Game Creation)
