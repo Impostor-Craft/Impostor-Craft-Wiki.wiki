@@ -11,7 +11,7 @@ After that, run the command
 Replace [game-id] by the id of the game previously created. This will give you info about your current game and everything that you have to setup.
 
 This will contain the fields:
-Field | Meaning
+Field &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | Meaning
 ----- | -------
 `display name` | The display name of the game, it will be shown inside of the scoreboard while in game
 `lobby location` | The location of the lobby. It is the location that users will be teleported when they join/host the game until it starts
