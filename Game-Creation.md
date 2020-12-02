@@ -13,6 +13,11 @@ Replace [game-id] by the id of the game previously created. This will give you i
 This will contain the fields:
 Field | Meaning
 ----- | -------
-`display name`<img width=50/> | The display name of the game, it will be shown inside of the scoreboard while in game
-`lobby location` | The location of the lobby. It is the location that users will be teleported when they join/host the game until it starts
-`spawn location` | The location of the spawn of the game. It is the location that all the players are teleported at the start of the game (when the host run the command /icg start)
+`display name`<img width=50/> | The display name of the game, it will be shown inside of the scoreboard while in game.
+`lobby location` | The location of the lobby. It is the location that users will be teleported when they join/host the game until it starts.
+`spawn location` | The location of the spawn of the game. It is the location that all the players are teleported at the start of the game (when the host run the command /icg start).
+`buzzer location` | The location that players will be teleported when an emergency meeting occurs. (emergency meetings occurs when someone click on the buzzer block, or a dead body is reported).
+`buzzer block location` | When someone click on this block during the game it starts an emergency meeting. It is also the block that users have to click in order to open the voting menu.
+`Tasks` | The amount of tasks that the game has
+`Sabotages` | The amount of sabotage that you have added to the game
+
