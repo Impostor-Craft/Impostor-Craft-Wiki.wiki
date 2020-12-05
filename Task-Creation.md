@@ -16,7 +16,7 @@ Now you should get a list of field and their current value. You can see in red f
 Here are all the possible fields:
 field | meaning
 ----- | -------
-`Display name`<img width=200/> | The display name of the task. It will be the display name inside of the scoreboard and also inside of the sign
+`Display name`<img width=160/> | The display name of the task. It will be the display name inside of the scoreboard and also inside of the sign
 `Description` | The description of the task. Use this to write how to solve the task. It can be displayed inside of the task with the `description location` field
 `type` | The type of the task. There are 3 types possible: <br/> **SHORT**: Use this when your task is fast to finish <br/> **LONG**: Use this is you think that your task take a long time to finish <br/> **COMMON**: Use this if you want every crewmate of the game to do this task
 `Leave sign location` | The location of the sign that users have to click in order to leave the task without completing it
