@@ -1,4 +1,4 @@
-![icon](https://i.imgur.com/WQY0roV.png) # Impostor Craft Wiki
+# Impostor Craft Wiki
 [[Home|Home]]
 
 ## Tutorials
