@@ -18,5 +18,6 @@ If you need any help, feel free to join our discord: [https://discord.gg/Z23h2BZ
 5. Enjoy
 
 # Table of content
-[Game Creation](https://github.com/Impostor-Craft/Impostor-Craft-Wiki/wiki/Game-Creation)
-[[Task Creation|Task Creation]]
+[Game Creation](https://github.com/Impostor-Craft/Impostor-Craft-Wiki/wiki/Game-Creation) <br/>
+[[Task Creation|Task Creation]] <br/>
+[[Sabotage Creation|Sabotage Creation]]
