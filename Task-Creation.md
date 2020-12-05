@@ -53,37 +53,47 @@ You can edit every field with the command
 Running `/task edit` without argument will display you the help message for the command and explain what is in the above table. For all the commands below, you have to replace [task-id] by the id of the task you created with /task create.
 
 > /task edit [task-id] displayname [new-display-name]
+
 Change the display name of the task. [new-display-name] handle minecraft colors with the '&' sign and handle also spaces. I would advise to not get a display name longer than 12 characters.
 
 > /task edit [task-id] description [new-desc]
+
 Change the description of the task. [new-desc] handle minecraft colors with the '&' sign and also spaces. It also handles newlines with ':n'. For example if I write: &cYou have to:nClick on the button.
 It will look like this:
 ![Click on button](https://i.imgur.com/ZhA4fnd.png)
 
 > /task edit [task-id] type [type-id]
+
 Edit the type of the task. For [type-id] only values between [1-3] are accepted. Here are the possible types:
 1. Set the type of the task to **SHORT**
 2. Set the type of the task to **LONG**
 3. Set the type of the task to **COMMON**
 
 > /task edit [task-id] leavesign
+
 After running this command, you must right click on the sign that you want to be the leave sign of the task. Be carefull **this must be set before the zone**
 
 > /task edit [task-id] zone
+
 You must do a worldedit selection (left click with the wooden axe on the first position of your *zone* and right click on the second, your selection must cover all blocks that will be pasted during your task). After your selection is done, you can run the command `/task edit [task-id] zone` to put your worledit selection to be the zone of your task.
 
 > /task edit [task-id] descriptionlocation
+
 This will set the hologram that will contain the description of your task. This hologram is placed below your feets.
 
 > /task edit [task-id] removedescriptionlocation
+
 This will remove the description location.
 
 > /task edit [task-id] spawnlocation
+
 This will set the location of the spawn of the task to your current location.
 
 > /task edit [task-id] powerredstone
+
 After executing this command, you must right click on the redstone dust that has to be powered in order to solve the task.
 
 > /task edit [task-id] inventory
+
 This will set the inventory that players will have inside of your task to your current inventory.
 
