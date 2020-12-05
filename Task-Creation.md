@@ -1,5 +1,24 @@
 # Task Creation
 
+## Task system explained
+
+The task system is made in a way that **you** can create your own task. To be short, your task is composed of two main things:
+* A zone
+* A redstone dust to power
+
+The *zone*, is a worldedit selection, which contain all your task. When a players join the task. There is a copy of the "zone" that is pasted at a certain place that we call globalpastelocation (will explain more about it later). But you can think the "zone" like if someone did a //copy of your zone and then a //paste to paste it specially for the player.
+
+The *Redstone dust to power*, is a redstone dust that you place inside of your "zone" and you select it with the plugin. Once it is selected, the user have to find a way to power this redstone to solve the task.
+
+Please also note that **entities are copied** inside of the *zone*. So you can do tasks like for example fish the zombie.
+
+#### Example of possible tasks:
+
+* Click on button: You create a cell with a button and a redstone dust below this button, when the user click on the button, it power the redstone dust and solve the task.
+* Push the minecart: The user has to push a minecart that will end up in a detector rail, below this detector rail there is the redstone dust that will end the task.
+
+
+
 To create a task you must run the command:
 
 > /task create [task-id]
