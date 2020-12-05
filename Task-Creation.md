@@ -97,3 +97,23 @@ After executing this command, you must right click on the redstone dust that has
 
 This will set the inventory that players will have inside of your task to your current inventory.
 
+On you have done all of these commands you can run again the command
+> /task info [task-id]
+
+And everything should be set up like in this screenshot:
+![Everything finished](https://i.imgur.com/3xSKFCD.png)
+
+## How to test you task
+
+In order to test your task. You must first set the `global paste location`. Which can be set with this command:
+> /ic setglobalpastelocation
+
+**BE CAREFUL**, this location and around, is the location that the *zone* of your task will be pasted! So there must be no builds around.
+
+Once you have set this location, you can run the command
+> /task test [task-id]
+
+To test your task. If something is wrong and you can't leave the task with the sign nor finish it. You can run the command:
+> /icg leave
+
+In order to leave your task
