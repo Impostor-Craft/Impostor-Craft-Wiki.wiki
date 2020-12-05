@@ -101,6 +101,7 @@ On you have done all of these commands you can run again the command
 > /task info [task-id]
 
 And everything should be set up like in this screenshot:
+
 ![Everything finished](https://i.imgur.com/3xSKFCD.png)
 
 ## How to test you task
@@ -116,4 +117,14 @@ Once you have set this location, you can run the command
 To test your task. If something is wrong and you can't leave the task with the sign nor finish it. You can run the command:
 > /icg leave
 
-In order to leave your task
+In order to leave your task.
+
+## How to add your task into the game
+
+Once you have finished creating your task and you are happy about it. You must place a sign inside of your game map and run the command:
+> /ic edit [game-id] addtask [task-id]
+
+Replace [game-id] by the id of the game that you want to add the task to, and replace [task-id] by the id of the task that you just created. Then you just right click on the sign that you have placed and it will be the that players have to right click in order to join the task.
+
+Once you clicked it should look like something like this:
+![Task added to game](https://i.imgur.com/0wOqWDY.png)
