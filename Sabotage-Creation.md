@@ -19,7 +19,7 @@ type | The type of of the sabotage. There are two possible types: <br/> **potion
 solving type | The type of the solving, there are two types posible: <br/> **task** choose this if you want a task to be run in order to solve the sabotage <br/> **gui** If you want this saboage to be solved by a gui.
 icon | The icon of the sabotage. In game, imposters has a gui menu that contain every sabotage possible inside of the game. Imposters can open this gui by right-clicking with their compass. The icon, is the icon that is inside of the sabotage gui.
 
-To edit the field above, you must run the command:
+To edit the fields above, you must run the commands:
 > /sabotage edit [sabotage-id]
 
 Run the command above by replacing [sabotage-id] with the id of the sabotage in order to get the help message for the command.
