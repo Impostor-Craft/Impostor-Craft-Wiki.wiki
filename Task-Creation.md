@@ -100,7 +100,7 @@ This will set the inventory that players will have inside of your task to your c
 On you have done all of these commands you can run again the command
 > /task info [task-id]
 
-And everything should be set up like in this screenshot:
+And everything should be set up like in this screenshot: <br/>
 
 ![Everything finished](https://i.imgur.com/3xSKFCD.png)
 
