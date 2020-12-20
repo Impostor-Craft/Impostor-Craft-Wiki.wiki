@@ -367,4 +367,17 @@ And your gui should appear:
 
 ![Gui List](https://i.imgur.com/fqhSEWF.png)
 
+You can then test your gui with the command:
+> /ic testgui id
 
+Replace id by the id of your gui (here button).
+
+![Finished Gui](https://i.imgur.com/PK2yw43.png)
+
+And here we have our gui :+1: 
+
+You can also set the solving of a sabotage to your new gui gui:
+
+> /sabotage edit [sabotage-id] setsolving gui [gui-id]
+
+Replace gui-id by the id of the gui that you just created (here button).
