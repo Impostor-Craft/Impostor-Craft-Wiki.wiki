@@ -32,4 +32,6 @@ version: 1.0.0
 author: Lockface77
 main: fr.lockface.examplegui.ExampleGui
 api-version: 1.15.2
-depend: ["ImpostorCraft"]```
+depend: ["ImpostorCraft"]
+```
+
