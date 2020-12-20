@@ -204,3 +204,47 @@ public ItemStack[] getItemsArray() {
 }
 ```
 
+Now we need to handle clicks of the user. He must click 4 times on the wool to finish the task. We will create a click int class attribute inside of our class:
+```java
+private int clicks = 4
+```
+We init this attribute at 4, because 4 is our red wool, at each clicks, we will remove one from this attribute and put the right wool instead (orange, then yellow, then green, then when user click, it is finished).
+
+Now we need to change the onClick method:
+
+```java
+    @Override
+public void onClick(Player player, int slot) {
+    // we ignore all clicks that are not on our wool (the wool slot is 13):
+    if (slot == 13) {
+        // we remove 1 from clicks
+        clicks--;
+            
+        // we change our itemsArray so he is on the right wool
+        switch (clicks) {
+            case 3:
+                // the orange wool
+                itemsArray[13] = createGuiItem(XMaterial.ORANGE_WOOL, "", new String[0]);
+                break;
+            case 2:
+                // the yellow wool
+                itemsArray[13] = createGuiItem(XMaterial.YELLOW_WOOL, "", new String[0]);
+                break;
+            case 1:
+                // the green wool
+                itemsArray[13] = createGuiItem(XMaterial.GREEN_WOOL, "", new String[0]);
+                break;
+            case 0:
+                // case 0, it mean that he has done his 4 clicks and the task is finished
+                finish();
+                // we return because we don't need to go further
+                return;
+        }
+            
+        // we update the inventory for the player so he is able to see the changes to his wool
+        // please not that in the 0 case, we return when the task is finished, because we must not update if it is
+        // finished (the inventory of the player is closed)
+        updateInventoryPlayer(player);
+    }
+}
+```
