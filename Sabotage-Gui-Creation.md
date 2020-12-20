@@ -8,11 +8,19 @@ You can run
 
 To list all available guis.
 
+Please note that in future updates, you will be able to use these guis as tasks.
+
 To create a new gui, you need to use the API of the plugin (unfortunately there is no other way yet to make you able to create new guis than that).
 
 I recommend that you have a previous experience with spigot plugins creation or an experience with java.
 
-Please note that **you must not shade the jar to your addon**, which means that user have to download ImpostorCraft separately to use your addon. To verify if that is the case, after you have done your addon, open it with an archiver, if you have fr.lockface.impostorcraft package or Impostor Craft.jar inside of your addon, then you must verify your build system so that it is not included.
+Please note that this is a beta plugin, some slight changes may occurs in future versions.
+
+**You must not shade the jar to your addon**, which means that user have to download ImpostorCraft separately to use your addon. To verify if that is the case, after you have done your addon, open it with an archiver, if you have fr.lockface.impostorcraft package or Impostor Craft.jar inside of your addon, then you must verify your build system so that it is not included.
+
+You can find the source code of an example addon in [this repo](https://github.com/Impostor-Craft/Example-Gui).
+
+You can also get help in our [discord](https://discord.gg/Z23h2BZ).
 
 ## Step 1 Create a blank plugin
 You need to create a new blank spigot plugin. Here is the tutorial that will allow you to do it:
