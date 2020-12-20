@@ -31,7 +31,22 @@ name: ExampleGui
 version: 1.0.0
 author: Lockface77
 main: fr.lockface.examplegui.ExampleGui
-api-version: 1.15.2
+api-version: 1.15
 depend: ["ImpostorCraft"]
 ```
 
+You can replace the api-version 1.15 to 1.13 to cross-version compatibility, but I recommend that you put here the version of your server.
+
+## Creating your gui class
+
+You must create a new class that extends the AbstractSabotageGui class.
+
+Once you have done that you must implements some methods:
+
+```java
+    @Override
+    public int getRowNumber() {
+        return 0;
+    }
+```
+This
