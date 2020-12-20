@@ -129,7 +129,7 @@ Please note that it is already present inside of the plugin and you don't need t
 ### Registering your gui
 
 To register your gui, you must call:
-> SabotageGuiManager.getInstance().registerGui("id of gui", YourGuiClass.class)
+> SabotageGuiManager.registerGui("id of gui", YourGuiClass.class)
 
 The id of the gui is the id that will be inside of the game (when you run /ic guis and is also the identifier of the gui in order to add it into the game), this string must be lowercase and not contain any uppercase letter nor space.
 
@@ -343,8 +343,16 @@ Once we have finished our gui, we must register it inside of the SabotageGuisMan
 
 To do that, we go back to our main class and add the lign into the onEnable method:
 ```java
-SabotageGuisManager.getInstance().registerGui("button", ButtonGui.class);
+SabotageGuisManager.registerGui("button", ButtonGui.class);
 ```
 
 To register gui, you can replace *"button"* to any id that you want, and *ButtonGui* has to be replaced by the name of your class.
+
+The *onEnable* method should look like something like that:
+```java
+@Override
+public void onEnable() {
+    SabotageGuisManager.registerGui("button", ButtonGui.class);
+}
+```
 
