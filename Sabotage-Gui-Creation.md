@@ -262,67 +262,79 @@ public void onClick(Player player, int slot) {
 Now, we have finished our class, it must look like this:
 
 ```java
+import fr.lockface.impostorcraft.compatibility.material.XMaterial;
 import fr.lockface.impostorcraft.game.runninggame.RunningGame;
 import fr.lockface.impostorcraft.game.sabotage.Sabotage;
-import fr.lockface.impostorcraft.managers.SingletonException;
+import fr.lockface.impostorcraft.gui.sabotagegui.AbstractSabotageGui;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
-import java.lang.reflect.InvocationTargetException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.stream.Collectors;
+public class ButtonGui extends AbstractSabotageGui {
 
-public class SabotageGuisManager {
-    private static SabotageGuisManager instance;
+    private ItemStack[] itemsArray = null;
+    private int clicks = 4;
 
-    public static SabotageGuisManager getInstance() {
-        return instance;
+    public ButtonGui(Sabotage sabotage, Player p, RunningGame game) {
+        super(sabotage, p, game);
+        initItemsArray();
     }
 
-    public SabotageGuisManager() {
-        if (instance != null)
-            throw new SingletonException(getClass().getName());
-        instance = this;
+    private void initItemsArray() {
+        // create the item array to be the size of getRowNumber * 9
+        itemsArray = new ItemStack[getRowNumber() * 9];
+
+        // we fill the itemsArray with black glass panes
+        for (int i = 0; i < itemsArray.length; i++)
+            itemsArray[i] = getBlackGlassPane();
+
+        // we put our red wool at the middle of the chest:
+        itemsArray[13] = createGuiItem(XMaterial.RED_WOOL, "", new String[0]);
+        // we create it with the method createGuiItem, as material we put our red wool an empty name and an empty lore.
     }
 
-    /**
-     * This class contain all abstract sabotage guis that he have implemented.
-     */
-    private HashMap<String, Class<? extends AbstractSabotageGui>> guis = new HashMap<>();
-
-    public static void registerGui(String id, Class<? extends AbstractSabotageGui> gui) {
-        if (SabotageGuisManager.getInstance().guis.containsKey(id))
-            throw new SabotageGuiException("Gui with id: " + id + " is already registered!");
-        SabotageGuisManager.getInstance().guis.put(id, gui);
+    @Override
+    public int getRowNumber() {
+        return 3;
     }
 
-    public void openGui(Player p, String guiId, Sabotage sabotage, RunningGame game) {
-        if (!guis.containsKey(guiId))
-            throw new SabotageGuiException("Gui with id: " + guiId + " does not exist!");
+    @Override
+    public ItemStack[] getItemsArray() {
+        return itemsArray;
+    }
 
-        Class<? extends AbstractSabotageGui> clazz = guis.get(guiId);
-        try {
-            AbstractSabotageGui toOpen =
-                    clazz.getConstructor(Sabotage.class, Player.class, RunningGame.class)
-                            .newInstance(sabotage, p, game);
-            p.openInventory(toOpen.getInventory());
-        } catch (InstantiationException e) {
-            e.printStackTrace();
-        } catch (IllegalAccessException e) {
-            e.printStackTrace();
-        } catch (InvocationTargetException e) {
-            e.printStackTrace();
-        } catch (NoSuchMethodException e) {
-            e.printStackTrace();
+    @Override
+    public void onClick(Player player, int slot) {
+        // we ignore all clicks that are not on our wool (the wool slot is 13):
+        if (slot == 13) {
+            // we remove 1 from clicks
+            clicks--;
+
+            // we change our itemsArray so he is on the right wool
+            switch (clicks) {
+                case 3:
+                    // the orange wool
+                    itemsArray[13] = createGuiItem(XMaterial.ORANGE_WOOL, "", new String[0]);
+                    break;
+                case 2:
+                    // the yellow wool
+                    itemsArray[13] = createGuiItem(XMaterial.YELLOW_WOOL, "", new String[0]);
+                    break;
+                case 1:
+                    // the green wool
+                    itemsArray[13] = createGuiItem(XMaterial.GREEN_WOOL, "", new String[0]);
+                    break;
+                case 0:
+                    // case 0, it mean that he has done his 4 clicks and the task is finished
+                    finish();
+                    // we return because we don't need to go further
+                    return;
+            }
+
+            // we update the inventory for the player so he is able to see the changes to his wool
+            // please not that in the 0 case, we return when the task is finished, because we must not update if it is
+            // finished (the inventory of the player is closed)
+            updateInventoryPlayer(player);
         }
-    }
-
-    public boolean guiExists(String idOfSolving) {
-        return guis.containsKey(idOfSolving);
-    }
-
-    public List<String> getGuiIds() {
-        return guis.keySet().stream().collect(Collectors.toList());
     }
 }
 ```
