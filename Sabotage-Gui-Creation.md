@@ -356,3 +356,13 @@ public void onEnable() {
 }
 ```
 
+## Test your gui
+
+Once you have finished your gui, you can compile your addon and put it inside of your plugin folder with the plugin ImpostorCraft and all his dependencies.
+
+Run the command:
+> /ic guis
+
+And your gui should appear:
+[[images/DeepinScreenshot_select-area_20201220174211.png|Gui image]]
+
