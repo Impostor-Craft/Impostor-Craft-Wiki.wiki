@@ -12,6 +12,8 @@ To create a new gui, you need to use the API of the plugin (unfortunately there 
 
 I recommend that you have a previous experience with spigot plugins creation or an experience with java.
 
+Please note that **you must not shade the jar to your addon**, which means that user have to download ImpostorCraft separately to use your addon. To verify if that is the case, after you have done your addon, open it with an archiver, if you have fr.lockface.impostorcraft package or Impostor Craft.jar inside of your addon, then you must verify your build system so that it is not included.
+
 ## Step 1 Create a blank plugin
 You need to create a new blank spigot plugin. Here is the tutorial that will allow you to do it:
 * For [Intellij Idea](https://www.spigotmc.org/wiki/creating-a-blank-spigot-plugin-in-intellij-idea/)
@@ -44,9 +46,18 @@ You must create a new class that extends the AbstractSabotageGui class.
 Once you have done that you must implements some methods:
 
 ```java
-    @Override
-    public int getRowNumber() {
-        return 0;
-    }
+@Override
+public int getRowNumber() {
+    return 0;
+}
 ```
-This
+This method return the number of rows that your inventory will have.
+
+```java
+@Override
+public ItemStack[] getItemsArray() {
+    return new ItemStack[0];
+}
+```
+This method will return the items that are currently inside of the inventory. It will call this method to get items when the user open the inventory and at every call to the function AbstractGui#updateInventoryPlayer(Player p)
+
