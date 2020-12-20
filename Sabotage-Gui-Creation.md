@@ -131,3 +131,30 @@ Please note that it is already present inside of the plugin and you don't need t
 Ok so now you have everything that you can do documented, but where to start in order to create your own gui?
 
 I will show you here, step by step, how I create my guis, in this part, we will create a gui that has a block at the middle of it, this block will be a red wool at the begining, the user has to click it multiple times to make it change color, until the color become green to solve the sabotage.
+
+What we have now is this:
+
+```java
+public class ButtonGui extends AbstractSabotageGui {
+
+    public ButtonGui(Sabotage sabotage, Player p, RunningGame game) {
+        super(sabotage, p, game);
+    }
+
+    @Override
+    public int getRowNumber() {
+        return 0;
+    }
+
+    @Override
+    public ItemStack[] getItemsArray() {
+        return new ItemStack[0];
+    }
+
+    @Override
+    public void onClick(Player player, int i) {
+
+    }
+}
+```
+
