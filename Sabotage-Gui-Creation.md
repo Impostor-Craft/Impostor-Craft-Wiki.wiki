@@ -364,5 +364,7 @@ Run the command:
 > /ic guis
 
 And your gui should appear:
-[[/images/DeepinScreenshot_select-area_20201220174211.png|Gui image]]
+
+![Gui List](https://i.imgur.com/fqhSEWF.png)
+
 
