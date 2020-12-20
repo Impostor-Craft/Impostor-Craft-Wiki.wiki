@@ -338,3 +338,13 @@ public class ButtonGui extends AbstractSabotageGui {
     }
 }
 ```
+
+Once we have finished our gui, we must register it inside of the SabotageGuisManager.
+
+To do that, we go back to our main class and add the lign into the onEnable method:
+```java
+SabotageGuisManager.getInstance().registerGui("button", ButtonGui.class);
+```
+
+To register gui, you can replace *"button"* to any id that you want, and *ButtonGui* has to be replaced by the name of your class.
+
