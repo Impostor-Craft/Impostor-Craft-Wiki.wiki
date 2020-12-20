@@ -112,7 +112,7 @@ Will return an item stack containing a red wool. More information about XMateria
 
 This method is the same as above, but it will return a new ItemStack with the name and the lore given.
 
-Usually, you more often want to use the one using XMaterial, but you can use this one if you are in modded server or if you want to use the SkullApi (more information about skullApe below).
+Usually, you more often want to use the one using XMaterial, but you can use this one if you are in modded server or if you want to use the SkullApi (more information about skullApi below).
 
 > AbstractGui.getBlackGlassPane()
 
