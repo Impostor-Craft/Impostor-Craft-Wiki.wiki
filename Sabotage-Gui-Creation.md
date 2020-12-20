@@ -17,7 +17,10 @@ I recommend that you have a previous experience with spigot plugins creation or 
 
 Please note that this is a beta plugin, some slight changes may occurs in future versions.
 
-**You must not shade the jar to your addon**, which means that user have to download ImpostorCraft separately to use your addon. To verify if that is the case, after you have done your addon, open it with an archiver, if you have fr.lockface.impostorcraft package or Impostor Craft.jar inside of your addon, then you must verify your build system so that it is not included.
+## Rules
+- **You must not shade the jar to your adon**, which means that user have to download ImpostorCraft separately to use your addon. To verify if that is the case, after you have done your adon, open it with an archiver, if you have fr.lockface.impostorcraft package or Impostor Craft.jar inside of your adon, then you must verify your build system so that it is not included.
+- You can post your adon inside of the right section in discord (only with verified purchase account)
+- You can post your adon into spigot, but you musk ask me to verify it before (to be sure that there is no jar included inside, otherwise there can be a huge plugin leak that is not allowed by the term of use of the plugin nor spigot).
 
 You can find the source code of an example addon in [this repo](https://github.com/Impostor-Craft/Example-Gui).
 
