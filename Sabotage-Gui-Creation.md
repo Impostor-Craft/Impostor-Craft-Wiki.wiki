@@ -43,6 +43,8 @@ You can replace the api-version 1.15 to 1.13 to cross-version compatibility, but
 
 You must create a new class that extends the AbstractSabotageGui class.
 
+### Method to implement
+
 Once you have done that you must implements some methods:
 
 ```java
@@ -59,5 +61,41 @@ public ItemStack[] getItemsArray() {
     return new ItemStack[0];
 }
 ```
-This method will return the items that are currently inside of the inventory. It will call this method to get items when the user open the inventory and at every call to the function AbstractGui#updateInventoryPlayer(Player p)
+This method will return the items that are currently inside of the inventory. It will call this method to get items when the user open the inventory and at every call to the function AbstractGui#updateInventoryPlayer(Player p).
+
+Be carefull, the ItemStack array returned, **must** be of size getRowNumber() * 9.
+
+I would recommand that you create an ItemStack array as class attribute and just return this attribute.
+
+```java
+@Override
+public void onClick(Player player, int slot) {
+
+}
+```
+This method is called, every time the user left click inside of your inventory. The player given is the player that has clicked and  the slot, is the slot that the players has clicked.
+
+### Useful super class methods
+
+There are some methods of the super class AbstractSabotageGui that **must** be used:
+
+> AbstractSabotageGui#updateInventoryPlayer(Player p)
+
+This method will update the gui for the given player. It will take the content of your method getItemsArray and put them inside of the player's gui inventory, you must call this method every time you make a modification inside of your inventory items to make it visible for the player.
+
+> AbstractSabotageGui#finish()
+
+This method **must** be called when the user finish your gui to make it solved.
+
+### Other usefull methods
+
+Our plugin also allow you to create custom skulls that you can add to your guis!
+
+You can pickup any skull from the website [minecraft-heads](https://minecraft-heads.com/custom-heads) and put it inside of your gui!
+
+For example if you want to create a task like the O2 one, you can search for numbers inside of the search pannel: [search numbers](https://minecraft-heads.com/custom-heads/search?searchword=number) and you can find very intersting things with other stuff also.
+
+To add your skull, simply click on the skull that you want to add and click at the bottom of the page to Other/value. It will contain the base64 of the skull data.
+
+You then can call the static method SkullCreator.itemFromBase64("base 64 string there"), it will return the ItemStack containing your skull.
 
