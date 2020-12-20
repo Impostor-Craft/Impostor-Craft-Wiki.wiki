@@ -195,3 +195,12 @@ private void initItemsArray() {
     // we create it with the method createGuiItem, as material we put our red wool an empty name and an empty lore.
 }
 ```
+
+We change our getItemsArray method so it return our itemsArray:
+```java
+@Override
+public ItemStack[] getItemsArray() {
+    return itemsArray;
+}
+```
+
