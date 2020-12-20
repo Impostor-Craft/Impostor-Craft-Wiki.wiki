@@ -126,6 +126,17 @@ For more information look at [XSeries](https://www.spigotmc.org/threads/xseries-
 
 Please note that it is already present inside of the plugin and you don't need to import it another time.
 
+### Registering your gui
+
+To register your gui, you must call:
+> SabotageGuiManager.getInstance().registerGui("id of gui", YourGuiClass.class)
+
+The id of the gui is the id that will be inside of the game (when you run /ic guis and is also the identifier of the gui in order to add it into the game), this string must be lowercase and not contain any uppercase letter nor space.
+
+YourGuiClass must be the name of your class.
+
+The method above has to be called in the startup of your plugin.
+
 ## Creating a new gui from scratch
 
 Ok so now you have everything that you can do documented, but where to start in order to create your own gui?
@@ -213,7 +224,7 @@ We init this attribute at 4, because 4 is our red wool, at each clicks, we will 
 Now we need to change the onClick method:
 
 ```java
-    @Override
+@Override
 public void onClick(Player player, int slot) {
     // we ignore all clicks that are not on our wool (the wool slot is 13):
     if (slot == 13) {
