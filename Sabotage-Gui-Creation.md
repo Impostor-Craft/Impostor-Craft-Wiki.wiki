@@ -259,3 +259,71 @@ public void onClick(Player player, int slot) {
     }
 }
 ```
+Now, we have finished our class, it must look like this:
+
+```java
+import fr.lockface.impostorcraft.game.runninggame.RunningGame;
+import fr.lockface.impostorcraft.game.sabotage.Sabotage;
+import fr.lockface.impostorcraft.managers.SingletonException;
+import org.bukkit.entity.Player;
+
+import java.lang.reflect.InvocationTargetException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class SabotageGuisManager {
+    private static SabotageGuisManager instance;
+
+    public static SabotageGuisManager getInstance() {
+        return instance;
+    }
+
+    public SabotageGuisManager() {
+        if (instance != null)
+            throw new SingletonException(getClass().getName());
+        instance = this;
+    }
+
+    /**
+     * This class contain all abstract sabotage guis that he have implemented.
+     */
+    private HashMap<String, Class<? extends AbstractSabotageGui>> guis = new HashMap<>();
+
+    public static void registerGui(String id, Class<? extends AbstractSabotageGui> gui) {
+        if (SabotageGuisManager.getInstance().guis.containsKey(id))
+            throw new SabotageGuiException("Gui with id: " + id + " is already registered!");
+        SabotageGuisManager.getInstance().guis.put(id, gui);
+    }
+
+    public void openGui(Player p, String guiId, Sabotage sabotage, RunningGame game) {
+        if (!guis.containsKey(guiId))
+            throw new SabotageGuiException("Gui with id: " + guiId + " does not exist!");
+
+        Class<? extends AbstractSabotageGui> clazz = guis.get(guiId);
+        try {
+            AbstractSabotageGui toOpen =
+                    clazz.getConstructor(Sabotage.class, Player.class, RunningGame.class)
+                            .newInstance(sabotage, p, game);
+            p.openInventory(toOpen.getInventory());
+        } catch (InstantiationException e) {
+            e.printStackTrace();
+        } catch (IllegalAccessException e) {
+            e.printStackTrace();
+        } catch (InvocationTargetException e) {
+            e.printStackTrace();
+        } catch (NoSuchMethodException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public boolean guiExists(String idOfSolving) {
+        return guis.containsKey(idOfSolving);
+    }
+
+    public List<String> getGuiIds() {
+        return guis.keySet().stream().collect(Collectors.toList());
+    }
+}
+```
+
