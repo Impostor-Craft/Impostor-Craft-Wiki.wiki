@@ -261,7 +261,7 @@ public void onClick(Player player, int slot) {
 ```
 Now, we have finished our class, it must look like this:
 
-```java
+```
 import fr.lockface.impostorcraft.game.runninggame.RunningGame;
 import fr.lockface.impostorcraft.game.sabotage.Sabotage;
 import fr.lockface.impostorcraft.managers.SingletonException;
