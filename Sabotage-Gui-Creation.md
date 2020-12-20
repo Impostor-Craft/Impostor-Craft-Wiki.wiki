@@ -158,3 +158,40 @@ public class ButtonGui extends AbstractSabotageGui {
 }
 ```
 
+First of all, we will set the size of the gui, I want to have 3 rows inside of my gui, so I change getRowNumber so it returns 3:
+```java
+@Override
+public int getRowNumber() {
+    return 3;
+}
+```
+
+Next, I will create a class attribute that will contain my item array:
+```java
+private ItemStack[] itemsArray = null;
+```
+
+I put null here, because I will init it inside of my constructor:
+```java
+public ButtonGui(Sabotage sabotage, Player p, RunningGame game) {
+    super(sabotage, p, game);
+    initItemsArray();
+}
+```
+
+Now we need to create the initItemsArray() method:
+
+```java
+private void initItemsArray() {
+    // create the item array to be the size of getRowNumber * 9
+    itemsArray = new ItemStack[getRowNumber() * 9];
+
+    // we fill the itemsArray with black glass panes
+    for (int i = 0; i < itemsArray.length; i++)
+        itemsArray[i] = getBlackGlassPane();
+
+    // we put our red wool at the middle of the chest:
+    itemsArray[13] = createGuiItem(XMaterial.RED_WOOL, "", new String[0]);
+    // we create it with the method createGuiItem, as material we put our red wool an empty name and an empty lore.
+}
+```
