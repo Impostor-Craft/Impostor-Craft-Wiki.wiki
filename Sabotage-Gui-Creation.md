@@ -87,9 +87,24 @@ This method will update the gui for the given player. It will take the content o
 
 This method **must** be called when the user finish your gui to make it solved.
 
-> AbstractGui#createGuiItem(XMaterial material, String name, String[] lore)
+> AbstractGui.createGuiItem(XMaterial material, String name, String[] lore)
 
-The class AbstractGui is the super class of the super class AbstractSabotageGui, well you 
+The class AbstractGui is the super class of the super class AbstractSabotageGui, well you only need to know that you can use createGuiItem inside of your class in order to create a new ItemStack easily. It will return an itemstack with the material given, the name of the item will be the name given and the lore equal to the lore parameter.
+
+For example:
+> createGuiItem(XMaterial.RED_WOOL, "§cRed wool", new String[]{"§aClick here"});
+
+Will return an item stack containing a red wool. More information about XMaterial will be given below.
+
+> AbastractGui.createGuiItem(ItemStack itemStack, String name, String[] lore)
+
+This method is the same as above, but it will return a new ItemStack with the name and the lore given.
+
+Usually, you more often want to use the one using XMaterial, but you can use this one if you are in modded server or if you want to use the SkullApi (more information about skullApe below).
+
+> AbstractGui.getBlackGlassPane()
+
+This method will return an ItemStack containing a black glass pane.
 
 ### Other usefull methods
 
@@ -115,4 +130,4 @@ Please note that it is already present inside of the plugin and you don't need t
 
 Ok so now you have everything that you can do documented, but where to start in order to create your own gui?
 
-I will show you here, step by step, how I create my guis, in this part, we will create a gui that has a block at the middle of it, this block will be a red wool
+I will show you here, step by step, how I create my guis, in this part, we will create a gui that has a block at the middle of it, this block will be a red wool at the begining, the user has to click it multiple times to make it change color, until the color become green to solve the sabotage.
