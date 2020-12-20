@@ -87,6 +87,10 @@ This method will update the gui for the given player. It will take the content o
 
 This method **must** be called when the user finish your gui to make it solved.
 
+> AbstractGui#createGuiItem(XMaterial material, String name, String[] lore)
+
+The class AbstractGui is the super class of the super class AbstractSabotageGui, well you 
+
 ### Other usefull methods
 
 Our plugin also allow you to create custom skulls that you can add to your guis!
@@ -99,3 +103,16 @@ To add your skull, simply click on the skull that you want to add and click at t
 
 You then can call the static method SkullCreator.itemFromBase64("base 64 string there"), it will return the ItemStack containing your skull.
 
+### The XMaterial API
+
+If you want to create a cross-version adon, you can use the XMaterial API that is already present inside of the plugin. 
+
+For more information look at [XSeries](https://www.spigotmc.org/threads/xseries-xmaterial-xparticle-xsound-xpotion-titles-actionbar-etc.378136/)
+
+Please note that it is already present inside of the plugin and you don't need to import it another time.
+
+## Creating a new gui from scratch
+
+Ok so now you have everything that you can do documented, but where to start in order to create your own gui?
+
+I will show you here, step by step, how I create my guis, in this part, we will create a gui that has a block at the middle of it, this block will be a red wool
